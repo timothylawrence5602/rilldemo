@@ -9,25 +9,24 @@ export async function POST(request: Request) {
   try {
     const formData = await request.json();
 
-    await base("Talent Submissions").create([
-      {
-        fields: {
-          "name": formData.name,
-          "email": formData.email,
-          "github": formData.github,
-          "employmentType": formData.employmentType,
-          "location": formData.location,
-          "startDate": formData.startDate,
-          "builtAndDeployed": formData.builtAndDeployed,
-          "whatBuilt": formData.whatBuilt,
-          "techStack": formData.techStack,
-          "usageContext": formData.usageContext,
-          "buildEnvironment": formData.buildEnvironment,
-          "coreSkills": formData.coreSkills,
-          "primaryEnvironment": formData.primaryEnvironment,
-        },
-      },
-    ]);
+    const fields: Record<string, any> = {
+      "name": formData.name,
+      "email": formData.email,
+      "github": formData.github,
+      "employmentType": formData.employmentType,
+      "location": formData.location,
+      "startDate": formData.startDate,
+      "builtAndDeployed": formData.builtAndDeployed,
+      "primaryEnvironment": formData.primaryEnvironment,
+    };
+
+    if (formData.whatBuilt) fields["whatBuilt"] = formData.whatBuilt;
+    if (formData.techStack) fields["techStack"] = formData.techStack;
+    if (formData.usageContext) fields["usageContext"] = formData.usageContext;
+    if (formData.buildEnvironment) fields["buildEnvironment"] = formData.buildEnvironment;
+    if (formData.coreSkills?.length) fields["coreSkills"] = formData.coreSkills;
+
+    await base("Talent Submissions").create([{ fields }]);
 
     return NextResponse.json({ success: true });
   } catch (error) {
