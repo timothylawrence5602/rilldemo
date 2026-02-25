@@ -7,24 +7,42 @@ const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY }).base(
 
 export async function POST(request: Request) {
   try {
-    const formData = await request.json();
+    const form = await request.formData();
 
     const fields: Record<string, any> = {
-      "name": formData.name,
-      "email": formData.email,
-      "github": formData.github,
-      "employmentType": formData.employmentType,
-      "location": formData.location,
-      "startDate": formData.startDate,
-      "builtAndDeployed": formData.builtAndDeployed,
-      "primaryEnvironment": formData.primaryEnvironment,
+      "name": form.get("name"),
+      "email": form.get("email"),
+      "github": form.get("github"),
+      "employmentType": form.get("employmentType"),
+      "location": form.get("location"),
+      "startDate": form.get("startDate"),
+      "builtAndDeployed": form.get("builtAndDeployed"),
+      "primaryEnvironment": form.get("primaryEnvironment"),
     };
 
-    if (formData.whatBuilt) fields["whatBuilt"] = formData.whatBuilt;
-    if (formData.techStack) fields["techStack"] = formData.techStack;
-    if (formData.usageContext) fields["usageContext"] = formData.usageContext;
-    if (formData.buildEnvironment) fields["buildEnvironment"] = formData.buildEnvironment;
-    if (formData.coreSkills?.length) fields["coreSkills"] = formData.coreSkills;
+    const whatBuilt = form.get("whatBuilt");
+    const techStack = form.get("techStack");
+    const usageContext = form.get("usageContext");
+    const buildEnvironment = form.get("buildEnvironment");
+    const coreSkills = form.getAll("coreSkills");
+
+    if (whatBuilt) fields["whatBuilt"] = whatBuilt;
+    if (techStack) fields["techStack"] = techStack;
+    if (usageContext) fields["usageContext"] = usageContext;
+    if (buildEnvironment) fields["buildEnvironment"] = buildEnvironment;
+    if (coreSkills?.length) fields["coreSkills"] = coreSkills;
+
+    const resumeFile = form.get("resumeFile") as File;
+    if (resumeFile && resumeFile.size > 0) {
+      const buffer = await resumeFile.arrayBuffer();
+      const base64 = Buffer.from(buffer).toString("base64");
+      fields["resumeFile"] = [
+        {
+          url: `data:${resumeFile.type};base64,${base64}`,
+          filename: resumeFile.name,
+        },
+      ];
+    }
 
     await base("Talent Submissions").create([{ fields }]);
 
