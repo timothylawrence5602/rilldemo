@@ -1,4 +1,5 @@
 import Airtable from "airtable";
+import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 
 const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY }).base(
@@ -34,14 +35,10 @@ export async function POST(request: Request) {
 
     const resumeFile = form.get("resumeFile") as File;
     if (resumeFile && resumeFile.size > 0) {
-      const buffer = await resumeFile.arrayBuffer();
-      const base64 = Buffer.from(buffer).toString("base64");
-      fields["resumeFile"] = [
-        {
-          url: `data:${resumeFile.type};base64,${base64}`,
-          filename: resumeFile.name,
-        },
-      ];
+      const blob = await put(resumeFile.name, resumeFile, {
+        access: "public",
+      });
+      fields["resumeFile"] = [{ url: blob.url, filename: resumeFile.name }];
     }
 
     await base("Talent Submissions").create([{ fields }]);
