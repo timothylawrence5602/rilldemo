@@ -53,7 +53,8 @@ export default function TalentForm() {
       <div className="max-w-2xl mx-auto">
         <div className="mb-12">
           <h1 className="text-3xl font-light text-gray-900 mb-2">Engineers Who Ship.</h1>
-          <p className="text-gray-500 text-sm">Tell us a bit about yourself.</p>
+          <p className="text-gray-600 text-base mb-1">Curated intros to early-stage founders.</p>
+          <p className="text-gray-500 text-sm mt-4">Tell us a little bit about yourself.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
