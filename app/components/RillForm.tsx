@@ -124,31 +124,46 @@ export default function RillForm() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (currentSection === 5) {
-      try {
-        const response = await fetch("/api/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        });
-        if (response.ok) {
-          alert("Application submitted successfully!");
-        } else {
-          alert("Something went wrong. Please try again.");
-        }
-      } catch (error) {
-        console.error("Submission error:", error);
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (currentSection === 5) {
+    try {
+      const data = new FormData();
+      data.append("name", formData.name);
+      data.append("email", formData.email);
+      data.append("github", formData.github);
+      data.append("employmentType", formData.employmentType);
+      data.append("location", formData.location);
+      data.append("startDate", formData.startDate);
+      data.append("builtAndDeployed", formData.builtAndDeployed);
+      data.append("whatBuilt", formData.whatBuilt);
+      data.append("techStack", formData.techStack);
+      data.append("usageContext", formData.usageContext);
+      data.append("buildEnvironment", formData.buildEnvironment);
+      data.append("primaryEnvironment", formData.primaryEnvironment);
+      formData.coreSkills.forEach((skill) => data.append("coreSkills", skill));
+      if (formData.resumeFile) data.append("resumeFile", formData.resumeFile);
+
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        body: data,
+      });
+      if (response.ok) {
+        alert("Application submitted successfully!");
+      } else {
         alert("Something went wrong. Please try again.");
       }
-      return;
+    } catch (error) {
+      console.error("Submission error:", error);
+      alert("Something went wrong. Please try again.");
     }
-    if (canProceed()) {
-      setCurrentSection((prev) => (prev + 1) as SectionKey);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+    return;
+  }
+  if (canProceed()) {
+    setCurrentSection((prev) => (prev + 1) as SectionKey);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+};
 
   const handleBack = () => {
     if (currentSection > 1) {
