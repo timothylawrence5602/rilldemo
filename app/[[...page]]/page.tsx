@@ -1,30 +1,23 @@
 "use client";
 
-import { builder, BuilderComponent } from "@builder.io/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
-builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
+import RillForm from "@/app/components/RillForm";
 
 export default function CatchAllBuilderPage() {
   const pathname = usePathname();
-  const [content, setContent] = useState<any>(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  // Show the Rill form for the root path
+  if (pathname === "/") {
+    return <RillForm />;
+  }
 
-    builder
-      .get("page", { userAttributes: { urlPath: pathname } })
-      .toPromise()
-      .then((res) => {
-        if (!cancelled) setContent(res);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [pathname]);
-
-  return <BuilderComponent model="page" content={content || undefined} />;
+  // For other paths, you can add other components or pages here
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="text-center">
+        <h1 className="text-2xl font-light text-gray-900">Page not found</h1>
+        <p className="text-gray-500 mt-2">The page you're looking for doesn't exist.</p>
+      </div>
+    </div>
+  );
 }
-
