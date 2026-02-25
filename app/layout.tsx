@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://rill.so"),
 
-  title: "Engineers Who Ship | Rill",
-  description: "Engineers who ship.",
+  title: "Engineers Who Ship",
+  description: "Curated intros to early-stage founders.",
 
   openGraph: {
     title: "Engineers Who Ship",
-    description: "Engineers who ship.",
+    description: "Curated intros to early-stage founders.",
     url: "https://rill.so",
     siteName: "Rill",
     images: [
