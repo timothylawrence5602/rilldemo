@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   try {
     const formData = await request.json();
 
-    await base("Rill Talent Pool").create([
+    await base("Talent Submissions").create([
       {
         fields: {
           "Name": formData.name,
