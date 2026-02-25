@@ -53,8 +53,7 @@ export default function TalentForm() {
       <div className="max-w-2xl mx-auto">
         <div className="mb-12">
           <h1 className="text-3xl font-light text-gray-900 mb-2">Engineers Who Ship.</h1>
-          <p className="text-gray-600 text-base mb-1">Curated intros to early-stage founders.</p>
-          <p className="text-gray-500 text-sm mt-4">Tell us a little bit about yourself.</p>
+          <p className="text-gray-500 text-sm">Tell us a bit about yourself.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -103,3 +102,47 @@ export default function TalentForm() {
             </label>
             <input
               type="url"
+              value={formData.github}
+              onChange={(e) => handleInputChange("github", e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+              placeholder="github.com/username or portfolio URL"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-900 mb-2">
+              Primary Focus <span className="text-red-500">*</span>
+            </label>
+            <select
+              value={formData.primaryFocus}
+              onChange={(e) => handleInputChange("primaryFocus", e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white"
+            >
+              <option value="">Select your primary focus</option>
+              <option value="Backend">Backend</option>
+              <option value="Frontend">Frontend</option>
+              <option value="Full-stack">Full-stack</option>
+              <option value="AI / ML">AI / ML</option>
+              <option value="Systems">Systems</option>
+              <option value="Other engineering">Other engineering</option>
+            </select>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <button
+              type="submit"
+              disabled={!canSubmit()}
+              className={`w-full px-4 py-2 rounded-lg transition-colors font-medium ${
+                canSubmit()
+                  ? "bg-gray-900 text-white hover:bg-gray-800 cursor-pointer"
+                  : "bg-gray-200 text-gray-400 cursor-not-allowed"
+              }`}
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
