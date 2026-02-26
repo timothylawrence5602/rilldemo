@@ -52,7 +52,7 @@ export default function TalentForm() {
     <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-3xl font-light text-gray-900 mb-2">Engineers Who Ship.</h1>
+          <h1 className="text-3xl font-light text-gray-900 mb-2">Engineers Who Ship</h1>
           <p className="text-gray-600 text-base mb-8">Curated intros to early-stage founders</p>
           <p className="text-sm text-gray-500 mb-4"> Tell us a little bit about yourself</p>
         </div>
