@@ -84,7 +84,7 @@ export default function TalentForm() {
 
         .page {
           min-height: 100vh;
-          max-width: 1160px;
+          max-width: 1240px;
           margin: 0 auto;
           padding: 80px 56px 100px;
         }
@@ -129,19 +129,19 @@ export default function TalentForm() {
         /* ── TWO-COLUMN BODY ── */
         .body-grid {
           display: grid;
-          grid-template-columns: 1fr 320px;
-          gap: 56px;
+          grid-template-columns: 1fr 280px;
+          gap: 64px;
           align-items: start;
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 720px) {
           .body-grid { grid-template-columns: 1fr; }
           .sidebar { display: none; }
           .page { padding: 48px 24px 72px; }
         }
 
         /* ── FORM ── */
-        .field { margin-bottom: 28px; }
+        .field { margin-bottom: 24px; }
 
         label {
           display: block;
@@ -150,7 +150,7 @@ export default function TalentForm() {
           text-transform: uppercase;
           color: #6a6864;
           font-weight: 500;
-          margin-bottom: 9px;
+          margin-bottom: 8px;
         }
 
         label .req { color: #b08060; margin-left: 2px; }
@@ -172,8 +172,10 @@ export default function TalentForm() {
           font-family: 'DM Mono', monospace;
           font-size: 14px;
           font-weight: 300;
-          padding: 13px 15px;
-          border-radius: 4px;
+          padding: 0 13px;
+          height: 38px;
+          line-height: 38px;
+          border-radius: 5px;
           outline: none;
           transition: border-color 0.15s ease, box-shadow 0.15s ease;
           appearance: none;
@@ -190,9 +192,9 @@ export default function TalentForm() {
         select {
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a09888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
           background-repeat: no-repeat;
-          background-position: right 14px center;
+          background-position: right 13px center;
           background-color: #ffffff;
-          padding-right: 38px;
+          padding-right: 40px;
           cursor: pointer;
         }
 
@@ -206,9 +208,9 @@ export default function TalentForm() {
 
         .submit-btn {
           width: 100%;
-          padding: 15px;
+          height: 38px;
           border: none;
-          border-radius: 4px;
+          border-radius: 5px;
           font-family: 'DM Mono', monospace;
           font-size: 11.5px;
           font-weight: 500;
@@ -308,7 +310,7 @@ export default function TalentForm() {
       <div className="page">
         {/* ── HEADER ── */}
         <div className="header">
-          <h1>Engineers who<em>ship</em></h1>
+          <h1>Engineers who <em>ship</em></h1>
           <p className="subtitle">
             We match technical builders with early-stage founders working on hard problems.
           </p>
