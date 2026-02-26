@@ -12,61 +12,21 @@ interface TalentFormData {
 
 const founders = [
   {
-    num: "01",
-    tag: "Formal Verification",
     name: "Alex Pokras",
     company: "genproof",
-    background: "AI researcher @ MIT. YC founder.",
-    now: "Mathematical proofs guaranteeing 100% code correctness via formal verification.",
+    bio: "Former AI researcher @ MIT and YC founder. Now generating mathematical proofs guaranteeing 100% code correctness with formal verification.",
   },
   {
-    num: "02",
-    tag: "Physics AI",
-    name: "Noah Evers & Chinmay Shrivastava",
+    name: "Noah Evers / Chinmay Shrivastava",
     company: "CompLabs",
-    background: "Cog Sci & CS @ Harvard. Engineering @ Brown.",
-    now: "Teaching AI to understand physics and 3D spatial fields. Simulation acceleration and autonomous engineering design.",
+    bio: "Cognitive Science & CS @ Harvard / Engineering @ Brown. Now teaching AI to understand physics and 3D spatial fields to accelerate simulation and autonomously optimize engineering design.",
   },
   {
-    num: "03",
-    tag: "LLM Tooling",
     name: "Ash",
-    company: "Aquin Labs · The Residency",
-    background: "",
-    now: "Lets you vibe-code your own LLMs.",
+    company: "Aquin Labs",
+    bio: "The Residency. Now lets you vibe-code your own LLMs.",
   },
 ];
-
-function Field({
-  label,
-  note,
-  children,
-}: {
-  label: string;
-  note?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="mb-8">
-      <label className="flex items-baseline gap-2 text-[10px] font-medium tracking-[.14em] uppercase text-[#383538] mb-3">
-        {label}
-        {note && (
-          <span className="text-[10.5px] text-[#252525] font-light normal-case tracking-normal italic">
-            {note}
-          </span>
-        )}
-      </label>
-      <div className="relative group">
-        {children}
-        {/* animated focus underline */}
-        <span className="absolute bottom-0 left-0 h-px w-0 bg-[#666] transition-all duration-[250ms] ease-[cubic-bezier(.4,0,.2,1)] group-focus-within:w-full" />
-      </div>
-    </div>
-  );
-}
-
-const inputClass =
-  "w-full py-2.5 bg-transparent border-0 border-b border-[#1d1b1f] font-light text-[13.5px] text-[#cbc9ce] placeholder-[#242224] outline-none transition-colors duration-200 focus:border-[#484448] rounded-none appearance-none";
 
 export default function TalentForm() {
   const [formData, setFormData] = useState<TalentFormData>({
@@ -76,157 +36,381 @@ export default function TalentForm() {
     github: "",
     primaryFocus: "",
   });
+  const [submitted, setSubmitted] = useState(false);
 
-  const set = (field: keyof TalentFormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setFormData((p) => ({ ...p, [field]: e.target.value }));
+  const handleInputChange = (field: keyof TalentFormData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
-  const canSubmit =
-    formData.name.trim() && formData.email.trim() && formData.linkedin.trim() && formData.primaryFocus;
+  const canSubmit = () =>
+    formData.name.trim() &&
+    formData.email.trim() &&
+    formData.linkedin.trim() &&
+    formData.primaryFocus !== "";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch("/api/talent", {
+      const response = await fetch("/api/talent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-      if (res.ok) alert("Thanks! We'll be in touch.");
-      else alert("Something went wrong. Please try again.");
-    } catch {
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
       alert("Something went wrong. Please try again.");
     }
   };
 
   return (
-    <div
-      className="relative min-h-screen bg-[#111012] antialiased"
-      style={{ fontFamily: "'Inter', sans-serif", color: "#888" }}
-    >
-      {/* grain texture */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[.032]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
-        }}
-      />
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
 
-      <div className="relative z-10 max-w-[960px] mx-auto px-12 py-20 pb-24">
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        {/* Top bar */}
-        <div className="flex items-center justify-between mb-20 pb-6 border-b border-[#1c1b1e]">
-          <span className="text-[11px] font-medium tracking-[.14em] uppercase text-[#333]">
-            Engineers Who Ship
-          </span>
-          <span className="text-[11px] font-light text-[#2e2e2e]">Cohort — Spring 2025</span>
+        body {
+          background: #fafaf8;
+          color: #1a1a1e;
+          font-family: 'DM Mono', monospace;
+          font-weight: 300;
+          min-height: 100vh;
+        }
+
+        .page {
+          min-height: 100vh;
+          max-width: 1080px;
+          margin: 0 auto;
+          padding: 72px 48px 96px;
+        }
+
+        /* ── HEADER ── */
+        .header {
+          margin-bottom: 52px;
+          padding-bottom: 40px;
+          border-bottom: 1px solid #e8e5e0;
+        }
+
+        .eyebrow {
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #aeaba5;
+          margin-bottom: 18px;
+        }
+
+        h1 {
+          font-family: 'DM Serif Display', serif;
+          font-size: clamp(32px, 4.5vw, 46px);
+          font-weight: 400;
+          line-height: 1.1;
+          color: #111114;
+          margin-bottom: 14px;
+          letter-spacing: -0.01em;
+        }
+
+        h1 em {
+          font-style: italic;
+          color: #8a7a60;
+        }
+
+        .subtitle {
+          font-size: 12.5px;
+          color: #9a9894;
+          line-height: 1.7;
+        }
+
+        /* ── TWO-COLUMN BODY ── */
+        .body-grid {
+          display: grid;
+          grid-template-columns: 1fr 300px;
+          gap: 48px;
+          align-items: start;
+        }
+
+        @media (max-width: 780px) {
+          .body-grid { grid-template-columns: 1fr; }
+          .sidebar { display: none; }
+          .page { padding: 48px 24px 72px; }
+        }
+
+        /* ── FORM ── */
+        .field { margin-bottom: 24px; }
+
+        label {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #8a8784;
+          font-weight: 500;
+          margin-bottom: 8px;
+        }
+
+        label .req { color: #b08060; margin-left: 2px; }
+
+        label .opt {
+          font-size: 10px;
+          letter-spacing: 0.04em;
+          text-transform: none;
+          color: #c0bdb8;
+          margin-left: 6px;
+          font-weight: 300;
+        }
+
+        input, select {
+          width: 100%;
+          background: #ffffff;
+          border: 1px solid #e0dcd6;
+          color: #1a1a1e;
+          font-family: 'DM Mono', monospace;
+          font-size: 13px;
+          font-weight: 300;
+          padding: 11px 13px;
+          border-radius: 3px;
+          outline: none;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+          appearance: none;
+          -webkit-appearance: none;
+        }
+
+        input::placeholder { color: #d0ccc6; }
+
+        input:focus, select:focus {
+          border-color: #a09888;
+          box-shadow: 0 0 0 3px rgba(160,152,136,0.08);
+        }
+
+        select {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a09888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 13px center;
+          background-color: #ffffff;
+          padding-right: 36px;
+          cursor: pointer;
+        }
+
+        select option { background: #fff; color: #1a1a1e; }
+
+        .divider {
+          height: 1px;
+          background: #e8e5e0;
+          margin: 28px 0;
+        }
+
+        .submit-btn {
+          width: 100%;
+          padding: 13px;
+          border: none;
+          border-radius: 3px;
+          font-family: 'DM Mono', monospace;
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+
+        .submit-btn.active { background: #1a1a1e; color: #fafaf8; }
+        .submit-btn.active:hover { background: #2e2e34; }
+        .submit-btn.disabled {
+          background: #eeecea;
+          color: #c8c5c0;
+          cursor: not-allowed;
+        }
+
+        /* ── SUCCESS ── */
+        .success { padding: 60px 0; }
+        .success-mark {
+          font-family: 'DM Serif Display', serif;
+          font-size: 40px;
+          color: #a09070;
+          margin-bottom: 20px;
+        }
+        .success h2 {
+          font-family: 'DM Serif Display', serif;
+          font-size: 26px;
+          font-weight: 400;
+          color: #111114;
+          margin-bottom: 10px;
+        }
+        .success p { font-size: 12.5px; color: #9a9894; }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+          position: sticky;
+          top: 72px;
+        }
+
+        .sidebar-label {
+          font-size: 10px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: #c0bdb8;
+          font-weight: 500;
+          margin-bottom: 14px;
+        }
+
+        .founder-card {
+          background: #ffffff;
+          border: 1px solid #e8e5e0;
+          border-radius: 4px;
+          padding: 16px 18px;
+          margin-bottom: 8px;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .founder-card:hover {
+          border-color: #ccc9c2;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .founder-name {
+          font-size: 12px;
+          font-weight: 500;
+          color: #1a1a1e;
+          margin-bottom: 2px;
+        }
+
+        .founder-building {
+          font-size: 9.5px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #b0aa9e;
+          margin-bottom: 10px;
+        }
+
+        .card-rule {
+          width: 16px;
+          height: 1px;
+          background: #e8e5e0;
+          margin-bottom: 10px;
+        }
+
+        .founder-bio {
+          font-size: 11px;
+          color: #8a8784;
+          line-height: 1.7;
+          font-weight: 300;
+        }
+      `}</style>
+
+      <div className="page">
+        {/* ── HEADER (full width) ── */}
+        <div className="header">
+          <p className="eyebrow">Engineers Who Ship</p>
+          <h1>Curated intros to <em>early-stage founders</em></h1>
+          <p className="subtitle">
+            We match technical builders with founders working on hard problems.
+            No recruiters. No noise.
+          </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-22 items-start" style={{ gap: "88px" }}>
+        {/* ── TWO-COLUMN BODY ── */}
+        <div className="body-grid">
+          {/* FORM */}
+          <div>
+            {submitted ? (
+              <div className="success">
+                <div className="success-mark">✦</div>
+                <h2>You're in.</h2>
+                <p>We'll reach out within a few days.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <div className="field">
+                  <label>Full Name <span className="req">*</span></label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => handleInputChange("name", e.target.value)}
+                    placeholder="Your full name"
+                  />
+                </div>
 
-          {/* Form */}
-          <div className="flex-1 min-w-0">
-            <div className="mb-14">
-              <h1
-                className="text-[48px] text-[#eae8ed] italic font-normal leading-[1.0] tracking-[-0.025em] mb-4"
-                style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
-              >
-                Apply for an intro.
-              </h1>
-              <p className="text-[13px] text-[#484648] font-light leading-[1.7] max-w-[340px] italic">
-                We match engineers with early-stage founders working on hard problems. If there's a fit, we make the introduction.
-              </p>
-            </div>
+                <div className="field">
+                  <label>Email <span className="req">*</span></label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    placeholder="your@email.com"
+                  />
+                </div>
 
-            <form onSubmit={handleSubmit}>
-              <Field label="Full Name">
-                <input type="text" value={formData.name} onChange={set("name")} className={inputClass} placeholder="Your name" />
-              </Field>
-              <Field label="Email">
-                <input type="email" value={formData.email} onChange={set("email")} className={inputClass} placeholder="you@university.edu" />
-              </Field>
-              <Field label="LinkedIn">
-                <input type="url" value={formData.linkedin} onChange={set("linkedin")} className={inputClass} placeholder="linkedin.com/in/username" />
-              </Field>
-              <Field label="GitHub / Portfolio" note="optional">
-                <input type="url" value={formData.github} onChange={set("github")} className={inputClass} placeholder="github.com/username" />
-              </Field>
-              <Field label="Primary Focus">
-                <select value={formData.primaryFocus} onChange={set("primaryFocus")} className={inputClass + " cursor-pointer"}
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath fill='%23333' d='M0 0l4 5 4-5z'/%3E%3C/svg%3E")`,
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "right 2px center",
-                    paddingRight: "18px",
-                  }}
-                >
-                  <option value="">Select</option>
-                  <option value="Backend">Backend</option>
-                  <option value="Frontend">Frontend</option>
-                  <option value="Full-stack">Full-stack</option>
-                  <option value="AI / ML">AI / ML</option>
-                  <option value="Systems">Systems</option>
-                  <option value="Other engineering">Other engineering</option>
-                </select>
-              </Field>
+                <div className="field">
+                  <label>LinkedIn <span className="req">*</span></label>
+                  <input
+                    type="url"
+                    value={formData.linkedin}
+                    onChange={(e) => handleInputChange("linkedin", e.target.value)}
+                    placeholder="linkedin.com/in/username"
+                  />
+                </div>
 
-              <div className="mt-12 pt-8 border-t border-[#1c1b1e]">
+                <div className="field">
+                  <label>
+                    GitHub / Portfolio
+                    <span className="opt">optional — helps founders evaluate you faster</span>
+                  </label>
+                  <input
+                    type="url"
+                    value={formData.github}
+                    onChange={(e) => handleInputChange("github", e.target.value)}
+                    placeholder="github.com/username"
+                  />
+                </div>
+
+                <div className="field">
+                  <label>Primary Focus <span className="req">*</span></label>
+                  <select
+                    value={formData.primaryFocus}
+                    onChange={(e) => handleInputChange("primaryFocus", e.target.value)}
+                  >
+                    <option value="">Select your primary focus</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Full-stack">Full-stack</option>
+                    <option value="AI / ML">AI / ML</option>
+                    <option value="Systems">Systems</option>
+                    <option value="Other engineering">Other engineering</option>
+                  </select>
+                </div>
+
+                <div className="divider" />
+
                 <button
                   type="submit"
-                  disabled={!canSubmit}
-                  className={`w-full py-3.5 px-4 border rounded-[3px] text-[10.5px] font-medium tracking-[.14em] uppercase transition-all duration-200 ${
-                    canSubmit
-                      ? "border-[#3e3c40] text-[#cbc9ce] hover:bg-[#eae8ed] hover:border-[#eae8ed] hover:text-[#111012] cursor-pointer"
-                      : "border-[#1e1e1e] text-[#282628] cursor-not-allowed"
-                  }`}
+                  disabled={!canSubmit()}
+                  className={`submit-btn ${canSubmit() ? "active" : "disabled"}`}
                 >
-                  Submit application
+                  Submit
                 </button>
-              </div>
-            </form>
+              </form>
+            )}
           </div>
 
-          {/* Side Panel */}
-          <div className="w-full lg:w-[256px] flex-shrink-0 lg:sticky lg:top-20">
-            <p className="text-[10px] font-medium tracking-[.14em] uppercase text-[#2c2a2e] mb-9">
-              Current founders
-            </p>
-
-            {founders.map((f, i) => (
-              <div
-                key={f.name}
-                className={`relative pb-8 mb-8 ${i < founders.length - 1 ? "border-b border-[#181618]" : "pb-0 mb-0"}`}
-              >
-                <span className="absolute top-0.5 right-0 text-[10px] text-[#222] font-light tabular-nums tracking-[.04em]">
-                  {f.num}
-                </span>
-
-                <p className="text-[9.5px] font-medium tracking-[.13em] uppercase text-[#2e2c30] mb-3">
-                  {f.tag}
-                </p>
-                <p
-                  className="text-[19px] text-[#cac8cd] italic font-normal leading-snug mb-1"
-                  style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
-                >
-                  {f.name}
-                </p>
-                <p className="text-[11px] text-[#302e32] mb-3.5 tracking-[.01em]">{f.company}</p>
-                {f.background && (
-                  <p className="text-[11.5px] text-[#363436] font-light leading-[1.65] mb-2">
-                    {f.background}
-                  </p>
-                )}
-                <p className="text-[12px] text-[#5e5c60] font-light leading-[1.7]">
-                  <span className="text-[#888] font-normal">Now —</span> {f.now}
-                </p>
+          {/* SIDEBAR */}
+          <aside className="sidebar">
+            <p className="sidebar-label">Who's hiring</p>
+            {founders.map((f) => (
+              <div className="founder-card" key={f.name}>
+                <p className="founder-name">{f.name}</p>
+                <p className="founder-building">Building {f.company}</p>
+                <div className="card-rule" />
+                <p className="founder-bio">{f.bio}</p>
               </div>
             ))}
-
-            <p className="text-[11px] text-[#252325] font-light leading-[1.75] mt-9 italic">
-              Real intros. We'll reach out<br />if there's a fit.
-            </p>
-          </div>
+          </aside>
         </div>
       </div>
-    </div>
+    </>
   );
 }
