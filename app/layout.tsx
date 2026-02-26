@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "Rill",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image-v3.png",
         width: 1200,
         height: 630,
         alt: "Engineers Who Ship - Rill",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Engineers Who Ship",
     description: "Engineers who ship.",
-    images: ["/og-image.png"],
+    images: ["/og-image-v3.png"],
   },
 };
 
