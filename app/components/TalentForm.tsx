@@ -324,7 +324,7 @@ export default function TalentForm() {
               <div className="success">
                 <div className="success-mark">✦</div>
                 <h2>You're in.</h2>
-                <p>We'll reach out within a few days.</p>
+                <p>We review submissions on a rolling basis and reach out as soon as there’s a strong fit.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -402,7 +402,7 @@ export default function TalentForm() {
 
           {/* SIDEBAR */}
           <aside className="sidebar">
-            <p className="sidebar-label">Who's hiring</p>
+            <p className="sidebar-label">Teams in the network</p>
             {founders.map((f) => (
               <div className="founder-card" key={f.name}>
                 <p className="founder-name">{f.name}</p>
