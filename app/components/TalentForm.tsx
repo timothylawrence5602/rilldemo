@@ -24,7 +24,7 @@ const founders = [
   {
     name: "Ash",
     line1: "Building Aquin Labs. The Residency.",
-    line2: "Now lets you vibe-code your own LLMs.",
+    line2: "Now making it easy to build and customize your own LLMs.",
   },
 ];
 
