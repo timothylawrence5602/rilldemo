@@ -308,10 +308,9 @@ export default function TalentForm() {
       <div className="page">
         {/* ── HEADER ── */}
         <div className="header">
-          <p className="eyebrow">Engineers Who Ship</p>
-          <h1>Curated intros to <em>early-stage founders</em></h1>
+          <h1>Engineers who<em>ship</em></h1>
           <p className="subtitle">
-            We match technical builders with founders working on hard problems.
+            We match technical builders with early-stage founders working on hard problems.
           </p>
         </div>
 
