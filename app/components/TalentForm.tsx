@@ -245,6 +245,16 @@ export default function TalentForm() {
 
         .field.focused label { color: var(--warm); }
 
+        
+        .form-section-label {
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: #c0bdb8;
+          font-weight: 500;
+          margin-bottom: 20px;
+          }
+
         label .req { color: var(--accent); margin-left: 2px; }
 
         label .opt {
@@ -279,6 +289,7 @@ export default function TalentForm() {
           border-color: #a09888;
           box-shadow: 0 0 0 3px rgba(160,152,136,0.1), 0 1px 4px rgba(0,0,0,0.04);
         }
+        
 
         /* subtle "lift" when filled */
         input:not(:placeholder-shown) {
@@ -501,7 +512,7 @@ export default function TalentForm() {
         <div className="header">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
-            Talent Network
+            Talent Market
           </div>
           <h1>Engineers who <em>ship</em></h1>
           <p className="subtitle">
@@ -516,11 +527,16 @@ export default function TalentForm() {
             {submitted ? (
               <div className="success">
                 <div className="success-mark">✦</div>
-                <h2>You're in.</h2>
-                <p>We review submissions on a rolling basis and reach out as soon as there's a strong fit.</p>
+                <h2>You're live.</h2>
+                <p>You’re now live in the Rill market.
+                  <br />
+                  Founders can request intros.
+                  <br />
+                    We’ll notify you when there’s a match.</p>
               </div>
             ) : (
               <>
+                <p className="form-section-label">Create your profile</p>
                 <form onSubmit={handleSubmit} className="form-wrap">
                   {/* Name */}
                   <div className={`field ${focusedField === "name" ? "focused" : ""}`}>
@@ -612,7 +628,7 @@ export default function TalentForm() {
                     disabled={!canSubmit()}
                     className={`submit-btn ${canSubmit() ? "active" : "disabled"}`}
                   >
-                    {canSubmit() ? "Submit →" : "Submit"}
+                    {canSubmit() ? "Go Live on Rill →" : "Go Live on Rill"}
                   </button>
                 </form>
               </>
@@ -621,7 +637,7 @@ export default function TalentForm() {
 
           {/* SIDEBAR */}
           <aside className="sidebar">
-            <p className="sidebar-label">Teams in the network</p>
+            <p className="sidebar-label">Teams hiring through Rill</p>
             {founders.map((f, i) => (
               <div
                 className="founder-card"
