@@ -1,45 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Lora, Manrope } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fraunces = Lora({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rill.so"),
-
-  title: "Engineers Who Ship",
-  description: "Engineers Who Ship.",
-
-  openGraph: {
-    title: "Engineers Who Ship",
-    description: "Curated intros to early-stage founders.",
-    url: "https://rill.so",
-    siteName: "Rill",
-    images: [
-      {
-        url: "/og-image-v3.png",
-        width: 1200,
-        height: 630,
-        alt: "Engineers Who Ship - Rill",
-      },
-    ],
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Engineers Who Ship",
-    description: "Engineers who ship.",
-    images: ["/og-image-v3.png"],
-  },
+  title: "Rill | Skills and Capabilities Talent Intelligence",
+  description:
+    "Rill translates vague founder talent demand and raw engineer skill signals into high-signal capability matches.",
+  creator: "Timothy Lawrence",
+  authors: [{ name: "Timothy Lawrence" }],
 };
 
 export default function RootLayout({
@@ -50,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${manrope.variable} ${fraunces.variable} ${jetbrainsMono.variable} antialiased`}
       >
         {children}
       </body>
